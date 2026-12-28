@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freebie Radar</title>
+<style>
+body{margin:0;padding:1rem;background:#090a12;color:#eef2ff;font:16px/1.4 system-ui,sans-serif}
+main{max-width:60rem;margin:auto}h1,.t{color:#39ffb6}
+#g{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+article{background:#141628;border:2px solid #39ffb6;border-radius:1rem;padding:1rem}
+img{width:100%;border-radius:.6rem}.t{font-size:1.5rem;font-weight:700}
+a{display:block;text-align:center;background:#39ffb6;color:#05130d;padding:1rem;border-radius:.6rem;font-weight:700;text-decoration:none}
+</style>
+<main><h1>📡 Freebie Radar</h1><div id="g">Loading…</div><p><small>Unofficial. Not affiliated with Epic Games.</small></p></main>
+<script>
+fetch('games.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{
+const g=document.getElementById('g');g.textContent='';
+for(const x of list){const a=document.createElement('article');
+a.innerHTML='<img alt=""><h2></h2><p class="t"></p><a target="_blank" rel="noopener">Claim on Epic</a>';
+const img=a.querySelector('img');x.image?img.src=x.image:img.remove();
+a.querySelector('h2').textContent=x.title;a.querySelector('a').href=x.url;g.append(a);
+const t=a.querySelector('.t'),tick=()=>{const s=Math.floor((new Date(x.end)-Date.now())/1000);
+t.textContent=s>0?`${Math.floor(s/3600)}h ${Math.floor(s/60)%60}m ${s%60}s left`:'Ended, reload soon'};
+tick();setInterval(tick,1000)}
+}).catch(()=>document.getElementById('g').textContent='Could not load games.');
+</script>
+</html>
